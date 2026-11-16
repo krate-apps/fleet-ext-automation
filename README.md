@@ -12,16 +12,51 @@
 </p>
 
 <p align="center">
+  <a href="#configuration">Configuration</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/krate-apps/fleet">Fleet</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket">Official bucket</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md">All extensions</a> ·
   <a href="https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md">Create an extension</a>
+
 </p>
 
 ---
 
 <p align="center"><code>org.fleet.automation</code> · official Fleet extension · SDK worker package</p>
+
+
+<!-- fleet-config:start -->
+## Configuration
+
+Turn this extension **on/off** with **Extensions → Activate / Deactivate**. There is no separate Enabled checkbox in settings; Apply only saves options. After a Fleet host upgrade, use **Reload workers** if RPC returns `extension worker not active`.
+
+### Parameters
+
+#### Automation Rules settings
+
+Build if/then rules visually (or Expert JSON). Start with dry-run, peek the log, then go live.
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Dry-run (log only, no side effects) (`dryRun`) | boolean | no | Log what would happen without changing torrents. |
+| Poll interval (seconds) (`intervalSec`) | number | yes | How often the worker wakes up. Placeholder: `60` Advanced (under More options). |
+| Automation Rules (JSON lines — Expert) (`rulesText`) | textarea | yes | Also editable with the visual builder above. One JSON object per line; # comments allowed. Actions: setLabel, moveTo, throttle, pause, stop, notify, crossseedHint. Placeholder: `# one JSON object per line` Advanced (under More options). |
+| Parsed rule count (hint after save) (`ruleCount`) | number | no | Advanced (under More options). |
+| Ever enabled (first dry-run already applied) (`everEnabled`) | boolean | no | Advanced (under More options). |
+
+### Actions
+
+| Action | Notes |
+| --- | --- |
+| Evaluate rules now | Primary; Target: `global` |
+| Show application log | Target: `global` |
+| Clear application log | Destructive; Target: `global` |
+| Show cross-seed hints | Target: `global` |
+| Show example catalog | Target: `global` |
+| Append examples to rules | Target: `global` |
+
+<!-- fleet-config:end -->
 
 ## Install
 
